@@ -1,0 +1,32 @@
+# Ignore Maven target directory
+/target/
+
+# Ignore IDE files
+/.idea/
+/.vscode/
+/*.iml
+
+# Ignore logs
+/logs/
+/*.log
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore compiled files
+*.class
+
+# Ignore jars, wars, ears
+*.jar
+*.war
+*.ear
+
+# Ignore environment variables, secrets, configuration files
+application.properties
+application.yml
+*.env
+
+# Optional: ignore test reports and temp files
+/surefire-reports/
+/*.tmp
