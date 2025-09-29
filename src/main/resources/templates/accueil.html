@@ -1,0 +1,16 @@
+xml<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CDAPizza - Accueil</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+    <h1>Bienvenue chez CDAPizza</h1>
+    <nav>
+        <ul>
+            <li><a th:href="@{/commandes}">Voir les commandes</a></li>
+            <li><a th:href="@{/caisse/nouvelle}">Prendre une nouvelle commande</a></li>
+        </ul>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,28 @@
+xml<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nouvelle commande - CDAPizza</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+    <h1>Saisie d'une nouvelle commande</h1>
+    <form th:action="@{/caisse/nouvelle}" method="post">
+        <label for="clientId">Client :</label>
+        <select name="clientId" id="clientId" required>
+            <option value="" disabled selected>Choisir un client</option>
+            <option th:each="client : ${clients}" th:value="${client.id}" th:text="${client.nom}"></option>
+        </select>
+        <br/><br/>
+        <label>Pizzas :</label>
+        <div th:each="pizza : ${pizzas}">
+            <input type="checkbox" th:id="'pizza-'+${pizza.id}" th:name="'pizzaIds'" th:value="${pizza.id}" />
+            <label th:for="'pizza-'+${pizza.id}" th:text="${pizza.nom + ' (' + pizza.prix + '€)'}"></label>
+            <input type="number" name="quantite_[[${pizza.id}]]" value="1" min="1" style="width:50px;" />
+            <br/>
+        </div>
+        <br/>
+        <button type="submit">Enregistrer la commande</button>
+    </form>
+    <p><a th:href="@{/}">Retour à l’accueil</a></p>
+</body>
+</html>
