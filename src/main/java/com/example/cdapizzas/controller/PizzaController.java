@@ -1,29 +1,60 @@
 package com.example.cdapizzas.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.example.cdapizzas.model.Pizza;
 import com.example.cdapizzas.service.PizzaService;
 
 /**
- * Contrôleur web pour gérer les pizzas.
+ * Controller REST pour gérer les pizzas.
+ * CRUD via API JSON.
  */
-@Controller
+@RestController
+@RequestMapping("/pizzas")
 public class PizzaController {
 
     @Autowired
     private PizzaService pizzaService;
 
-    // Affiche la liste des pizzas sur /pizzas
-    @GetMapping("/pizzas")
-    public String afficherPizzas(Model model) {
-        List<Pizza> pizzas = pizzaService.getAllPizzas();
-        model.addAttribute("pizzas", pizzas);
-        return "listePizzas"; // Nom du template Thymeleaf correspondant
+    // Liste de toutes les pizzas
+    @GetMapping
+    public List<Pizza> getAllPizzas() {
+        return pizzaService.getAllPizzas();
+    }
+
+    // Une pizza par id
+    @GetMapping("/{id}")
+    public Optional<Pizza> getPizzaById(@PathVariable Integer id) {
+        return pizzaService.getPizzaById(id);
+    }
+
+    // Création d'une pizza
+    @PostMapping
+    public Pizza createPizza(@RequestBody Pizza pizza) {
+        return pizzaService.savePizza(pizza);
+    }
+
+    // Mise à jour d'une pizza
+    @PutMapping("/{id}")
+    public Pizza updatePizza(@PathVariable Integer id, @RequestBody Pizza pizza) {
+        pizza.setId(id);
+        return pizzaService.savePizza(pizza);
+    }
+
+    // Suppression d'une pizza
+    @DeleteMapping("/{id}")
+    public void deletePizza(@PathVariable Integer id) {
+        pizzaService.deletePizza(id);
     }
 }
